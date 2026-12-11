@@ -1,0 +1,325 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+<title>MyGenius</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+  :root {
+    --bg: #080c17;
+    --bg-2: #0c1322;
+    --panel: #101a2e;
+    --panel-2: #13203a;
+    --border: rgba(120, 160, 210, 0.14);
+    --border-strong: rgba(120, 190, 230, 0.28);
+    --ink: #e8eef8;
+    --muted: #91a4c0;
+    --faint: #64758f;
+    --cyan: #22d3ee;
+    --cyan-deep: #0891b2;
+    --teal: #2dd4bf;
+    --amber: #f9c74f;
+    --glow: rgba(34, 211, 238, 0.35);
+    --shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.7);
+    --maxw: 940px;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 620px at 78% -8%, rgba(34, 211, 238, 0.10), transparent 60%),
+      radial-gradient(900px 520px at 8% 4%, rgba(45, 212, 191, 0.08), transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: clamp(18px, 4vw, 40px) 18px 60px;
+  }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; }
+
+  h1, h2, h3 { font-family: "Sora", sans-serif; margin: 0; text-wrap: balance; line-height: 1.12; }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 11px;
+    color: var(--cyan);
+  }
+
+  .r { opacity: 0; transform: translateY(16px); animation: rise 0.7s cubic-bezier(.22,1,.36,1) forwards; }
+  .r2 { animation-delay: 0.08s; } .r3 { animation-delay: 0.16s; } .r4 { animation-delay: 0.24s; }
+  .r5 { animation-delay: 0.32s; } .r6 { animation-delay: 0.40s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .r { animation: none; opacity: 1; transform: none; } }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+    background: linear-gradient(150deg, rgba(34,211,238,0.22), rgba(45,212,191,0.10));
+    border: 1px solid var(--border-strong);
+    box-shadow: inset 0 0 20px rgba(34, 211, 238, 0.18);
+  }
+  .logo svg { width: 22px; height: 22px; }
+  .wordmark { font-family: "Orbitron", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.02em; }
+  .wordmark span { color: var(--cyan); }
+  .forsale {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.16em;
+    color: #062a30; background: linear-gradient(180deg, var(--cyan), var(--cyan-deep));
+    padding: 7px 14px; border-radius: 999px; white-space: nowrap;
+    box-shadow: 0 0 24px -4px var(--glow);
+  }
+
+  .hero { margin-top: clamp(34px, 6vw, 60px); }
+  .hero h1 { font-size: clamp(32px, 6.4vw, 56px); font-weight: 800; letter-spacing: -0.02em; margin-top: 14px; }
+  .hero h1 em { font-style: normal; color: var(--cyan); }
+  .lede { font-size: clamp(16px, 2.4vw, 19px); color: var(--muted); max-width: 62ch; margin-top: 18px; }
+
+  .cta-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    font-family: "Sora", sans-serif; font-weight: 600; font-size: 15px;
+    padding: 14px 24px; border-radius: 13px;
+    background: linear-gradient(180deg, var(--cyan), var(--cyan-deep));
+    color: #04222a; border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 14px 34px -12px var(--glow); transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 20px 44px -14px var(--glow); }
+  .btn svg { width: 17px; height: 17px; }
+  .price { display: flex; flex-direction: column; gap: 2px; }
+  .price b { font-family: "Sora", sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+  .price small { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--faint); letter-spacing: 0.04em; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: clamp(30px, 5vw, 46px); }
+  .stat {
+    background: linear-gradient(180deg, var(--panel), var(--bg-2));
+    border: 1px solid var(--border); border-radius: 15px; padding: 18px 16px;
+  }
+  .stat b { display: block; font-family: "Sora", sans-serif; font-weight: 700; font-size: clamp(20px, 3.4vw, 26px); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .stat span { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+
+  section { margin-top: clamp(44px, 7vw, 72px); }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
+  .sec-head h2 { font-size: clamp(20px, 3.4vw, 27px); font-weight: 700; letter-spacing: -0.01em; }
+  .rule { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border-strong), transparent); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .feat {
+    background: linear-gradient(180deg, rgba(19,32,58,0.7), rgba(12,19,34,0.5));
+    border: 1px solid var(--border); border-radius: 15px; padding: 20px;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .feat:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .feat .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+    background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.22); margin-bottom: 12px; }
+  .feat .ic svg { width: 18px; height: 18px; stroke: var(--cyan); }
+  .feat h3 { font-size: 15.5px; font-weight: 600; margin-bottom: 5px; }
+  .feat p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+  .revenue {
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: 0;
+    border: 1px solid var(--border-strong); border-radius: 18px; overflow: hidden;
+    background: linear-gradient(180deg, var(--panel-2), var(--bg-2)); box-shadow: var(--shadow);
+  }
+  .revenue .left { padding: clamp(22px, 3.5vw, 32px); }
+  .revenue .left h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+  .revenue .left p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .revenue .right {
+    padding: clamp(22px, 3.5vw, 32px); display: flex; flex-direction: column; justify-content: center; gap: 14px;
+    background: rgba(34, 211, 238, 0.05); border-left: 1px solid var(--border);
+  }
+  .metric { display: flex; align-items: baseline; gap: 10px; }
+  .metric b { font-family: "Sora", sans-serif; font-size: 30px; font-weight: 800; color: var(--cyan); letter-spacing: -0.02em; line-height: 1; }
+  .metric span { font-size: 13px; color: var(--muted); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .chip {
+    font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink);
+    background: var(--panel); border: 1px solid var(--border); border-radius: 9px; padding: 8px 13px;
+  }
+  .chip i { color: var(--teal); font-style: normal; }
+
+  .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+  .card { background: linear-gradient(180deg, var(--panel), var(--bg-2)); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+  .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+  .incl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  .incl li { display: flex; gap: 11px; font-size: 14px; color: var(--ink); align-items: flex-start; }
+  .incl li svg { width: 17px; height: 17px; stroke: var(--teal); flex: none; margin-top: 3px; }
+  .status-card { border-color: rgba(249, 199, 79, 0.3); background: linear-gradient(180deg, rgba(249,199,79,0.08), var(--bg-2)); }
+  .status-card h3 { color: var(--amber); }
+  .status-card p { margin: 0 0 8px; font-size: 13.5px; color: var(--muted); }
+  .status-card .pill { display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.08em;
+    color: var(--amber); border: 1px solid rgba(249,199,79,0.35); border-radius: 999px; padding: 4px 11px; text-transform: uppercase; }
+
+  .contact {
+    margin-top: clamp(40px, 6vw, 60px); border-top: 1px solid var(--border); padding-top: 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  }
+  .contact .lead { font-family: "Sora", sans-serif; font-weight: 700; font-size: 20px; }
+  .contact .links { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .contact a { color: var(--cyan); text-decoration: none; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; }
+  .contact a:hover { text-decoration: underline; }
+  .contact .links span { color: var(--faint); font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .grid { grid-template-columns: 1fr; }
+    .revenue, .two { grid-template-columns: 1fr; }
+    .revenue .right { border-left: none; border-top: 1px solid var(--border); }
+  }
+</style>
+
+<div class="wrap">
+
+  <div class="topbar r">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2-2 2.6-2.6z"/></svg>
+      </span>
+      <span class="wordmark">My<span>Genius</span></span>
+    </div>
+    <span class="forsale">&#9670; Neg&oacute;cio &agrave; venda</span>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow r r2">Marketplace on-demand &middot; Portugal</p>
+    <h1 class="r r2">O <em>&ldquo;Uber&rdquo;</em> dos t&eacute;cnicos de tecnologia e dom&oacute;tica &mdash; constru&iacute;do e no ar.</h1>
+    <p class="lede r r3">
+      Plataforma completa que liga clientes a t&eacute;cnicos para instalar Alexa, reparar Wi-Fi, montar c&acirc;maras
+      ou automatizar a casa. O cliente escolhe o servi&ccedil;o, a data e um profissional dispon&iacute;vel perto de si,
+      paga, e o t&eacute;cnico tem 15 minutos para aceitar. Pronta a lan&ccedil;ar &mdash; c&oacute;digo, deployment e integra&ccedil;&otilde;es inclu&iacute;dos.
+    </p>
+    <div class="cta-row r r4">
+      <a class="btn" href="https://mygenius-pt.netlify.app" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#04222a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9V3z"/></svg>
+        Ver demonstra&ccedil;&atilde;o ao vivo
+      </a>
+      <div class="price">
+        <b>3.000 &ndash; 5.000 &euro;</b>
+        <small>pre&ccedil;o indicativo &middot; aberto a ofertas</small>
+      </div>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat r r2"><b>100%</b><span>No ar &middot; HTTPS</span></div>
+    <div class="stat r r3"><b>40+</b><span>P&aacute;ginas / rotas</span></div>
+    <div class="stat r r4"><b>5</b><span>Idiomas</span></div>
+    <div class="stat r r5"><b>15%</b><span>Comiss&atilde;o embutida</span></div>
+  </div>
+
+  <section>
+    <div class="sec-head"><h2>O que j&aacute; est&aacute; constru&iacute;do</h2><span class="rule"></span></div>
+    <div class="grid">
+      <div class="feat r r2">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <h3>Marca&ccedil;&atilde;o on-demand</h3>
+        <p>Modelo estilo Uber: o profissional tem 15 min para aceitar; se n&atilde;o, passa ao pr&oacute;ximo, e reembolsa automaticamente se ningu&eacute;m aceitar.</p>
+      </div>
+      <div class="feat r r2">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <h3>Geolocaliza&ccedil;&atilde;o real</h3>
+        <p>GPS do cliente e do profissional, geocodifica&ccedil;&atilde;o de moradas e emparelhamento por raio de 50 km com PostGIS.</p>
+      </div>
+      <div class="feat r r3">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+        <h3>Pagamentos Stripe Connect</h3>
+        <p>Checkout seguro, pre&ccedil;o autom&aacute;tico (servi&ccedil;o + transporte por dist&acirc;ncia) e repasse ao t&eacute;cnico com comiss&atilde;o de 15% para a plataforma.</p>
+      </div>
+      <div class="feat r r3">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <h3>Chat em tempo real</h3>
+        <p>Conversa direta entre cliente e profissional dentro de cada marca&ccedil;&atilde;o, com notifica&ccedil;&otilde;es instant&acirc;neas.</p>
+      </div>
+      <div class="feat r r4">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg></span>
+        <h3>Emails + notifica&ccedil;&otilde;es</h3>
+        <p>Emails transacionais autom&aacute;ticos (marca&ccedil;&atilde;o, confirma&ccedil;&atilde;o, conclus&atilde;o, reembolso) e avisos em tempo real nos dois lados.</p>
+      </div>
+      <div class="feat r r4">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>Painel de administra&ccedil;&atilde;o</h3>
+        <p>&Aacute;rea de gest&atilde;o para verificar e aprovar profissionais, mais painel pr&oacute;prio do t&eacute;cnico (agenda, ofertas, pagamentos).</p>
+      </div>
+      <div class="feat r r5">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg></span>
+        <h3>5 idiomas</h3>
+        <p>Interface completa em Portugu&ecirc;s, Ingl&ecirc;s, Espanhol, Franc&ecirc;s e Alem&atilde;o &mdash; pronta para escalar al&eacute;m de Portugal.</p>
+      </div>
+      <div class="feat r r5">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span>
+        <h3>Loja + Cursos</h3>
+        <p>M&oacute;dulos extra de receita j&aacute; inclu&iacute;dos: loja (dropshipping) para materiais e venda de cursos &ldquo;aprenda a fazer&rdquo;.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Modelo de receita j&aacute; embutido</h2><span class="rule"></span></div>
+    <div class="revenue r r2">
+      <div class="left">
+        <h3>Ganha em cada marca&ccedil;&atilde;o, sem tocar no c&oacute;digo</h3>
+        <p>A plataforma ret&eacute;m automaticamente uma comiss&atilde;o sobre cada servi&ccedil;o e adiciona o custo de transporte por dist&acirc;ncia. Tr&ecirc;s fontes de receita prontas: comiss&atilde;o, loja de materiais e cursos.</p>
+      </div>
+      <div class="right">
+        <div class="metric"><b>15%</b><span>de comiss&atilde;o sobre cada servi&ccedil;o</span></div>
+        <div class="metric"><b>+&euro;/km</b><span>transporte autom&aacute;tico por dist&acirc;ncia</span></div>
+        <div class="metric"><b>3</b><span>fontes de receita ativas</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Tecnologia</h2><span class="rule"></span></div>
+    <div class="chips">
+      <span class="chip">Next.js <i>15</i></span>
+      <span class="chip">React <i>19</i></span>
+      <span class="chip">TypeScript</span>
+      <span class="chip">Supabase <i>PostGIS</i></span>
+      <span class="chip">Stripe <i>Connect</i></span>
+      <span class="chip">Resend <i>email</i></span>
+      <span class="chip">Tailwind CSS</span>
+      <span class="chip">Netlify</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Inclu&iacute;do na venda</h2><span class="rule"></span></div>
+    <div class="two">
+      <div class="card r r2">
+        <h3>O que recebes</h3>
+        <ul class="incl">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> C&oacute;digo-fonte completo e organizado</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Deployment ao vivo com HTTPS (Netlify)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Base de dados com seguran&ccedil;a (RLS) e mapas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Integra&ccedil;&otilde;es Stripe, Supabase e email configuradas</li>
+        </ul>
+      </div>
+      <div class="card status-card r r3">
+        <h3>Estado honesto</h3>
+        <p>Totalmente constru&iacute;da e publicada, mas ainda <strong>pr&eacute;-lan&ccedil;amento</strong>: sem utilizadores nem receita.</p>
+        <p>Ideal para quem quer <strong>lan&ccedil;ar r&aacute;pido</strong> um marketplace de servi&ccedil;os sem construir do zero.</p>
+        <span class="pill">Pronta a lan&ccedil;ar</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact">
+    <div>
+      <div class="lead">Interessado? Vamos falar.</div>
+      <p style="margin:6px 0 0;color:var(--muted);font-size:14px;">Experimenta a demo e faz uma oferta.</p>
+    </div>
+    <div class="links">
+      <a href="https://mygenius-pt.netlify.app" target="_blank" rel="noopener">&#8599; mygenius-pt.netlify.app</a>
+      <a href="mailto:elitetrends2025@gmail.com">&#9993; elitetrends2025@gmail.com</a>
+      <span>MyGenius &middot; marketplace on-demand &middot; 2026</span>
+    </div>
+  </div>
+
+</div>
+
+</body></html>
